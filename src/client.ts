@@ -201,7 +201,7 @@ export class Client {
     this.frameImageData = new ImageData(frameBuffer, 256, 240)
 
     const audioMeta = new Uint32Array(buffer, audioPtr[0], 3)
-    const audioBuffer = new Float32Array(buffer, audioPtr[1], 2048)
+    const audioBuffer = new Float32Array(buffer, audioPtr[1], 4096)
     this.audioBuffer = new MappedAudioBuffer(audioMeta, audioBuffer)
 
     this.input.playerOneButtons = new Uint8Array(buffer, playerOnePtr, 8)

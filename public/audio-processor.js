@@ -1,5 +1,5 @@
 class AudioProcessor extends AudioWorkletProcessor {
-  buffer = new CircularAudioBuffer(2048)
+  buffer = new CircularAudioBuffer(4096)
   last = 0
 
   constructor() {

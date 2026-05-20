@@ -1,18 +1,17 @@
 import AudioBuffer from './AudioBuffer'
 
-const SRC_RATE: f32 = 1789773.0
-const TGT_RATE: f32 = 44100.0
-const STEP: f32 = SRC_RATE / TGT_RATE
+const SRC_RATE: f64 = 1789773.0
+const TGT_RATE: f64 = 44100.0
+const STEP: f64 = SRC_RATE / TGT_RATE
 const LP_CUTOFF: f32 = 13000.0
 const LP_Q: f32 = 0.70710677 // Butterworth
 const DC_CUTOFF: f32 = 20.0
 const DC_R: f32 = Mathf.exp((-2.0 * Mathf.PI * DC_CUTOFF) / SRC_RATE)
 
 class Resampler {
-  output: AudioBuffer = new AudioBuffer(2048)
-  phase: f32 = 0
-  prev: f32 = 0
-  prevSet: bool = false
+  output: AudioBuffer = new AudioBuffer(4096)
+  phase: f64 = 0
+  last: f32 = 0
 
   // Biquad coefficients (a0 normalized to 1)
   b0: f32 = 0
@@ -53,8 +52,7 @@ class Resampler {
   reset(): void {
     this.output.reset()
     this.phase = 0
-    this.prev = 0
-    this.prevSet = false
+    this.last = 0
     this.z1 = 0
     this.z2 = 0
     this.dcX1 = 0
@@ -82,11 +80,11 @@ class Resampler {
     this.phase += 1.0
     while (this.phase >= STEP) {
       const frac: f32 = 1.0 - (this.phase - STEP)
-      const sample: f32 = this.prev + (filtered - this.prev) * frac
+      const sample: f32 = this.last + (filtered - this.last) * frac
       this.output.put(sample)
       this.phase -= STEP
     }
-    this.prev = filtered
+    this.last = filtered
   }
 }
 
