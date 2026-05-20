@@ -58,6 +58,11 @@ export class Client {
     return this._status
   }
 
+  private set status(value: Status) {
+    this._status = value
+    this.onStatusChange?.(value)
+  }
+
   get screenScale() {
     return this._screenScale
   }
@@ -165,13 +170,11 @@ export class Client {
 
     this._stop = () => {
       cancelAnimationFrame(id.value)
-      this._status = Status.Stopped
-      this.onStatusChange?.(this.status)
+      this.status = Status.Stopped
     }
 
     id.value = requestAnimationFrame(clientFrame)
-    this._status = Status.Running
-    this.onStatusChange?.(this.status)
+    this.status = Status.Running
   }
 
   stop() {
