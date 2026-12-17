@@ -6,7 +6,7 @@ const STEP: f64 = SRC_RATE / TGT_RATE
 const LP_CUTOFF: f32 = 13000.0
 const LP_Q: f32 = 0.70710677 // Butterworth
 const DC_CUTOFF: f32 = 20.0
-const DC_R: f32 = Mathf.exp((-2.0 * Mathf.PI * DC_CUTOFF) / SRC_RATE)
+const DC_R: f32 = Mathf.exp(<f32>((-2.0 * Mathf.PI * DC_CUTOFF) / SRC_RATE))
 
 class Resampler {
   output: AudioBuffer = new AudioBuffer(4096)
@@ -29,7 +29,7 @@ class Resampler {
   dcY1: f32 = 0
 
   constructor() {
-    const w0: f32 = (2.0 * Mathf.PI * LP_CUTOFF) / SRC_RATE
+    const w0: f32 = <f32>((2.0 * Mathf.PI * LP_CUTOFF) / SRC_RATE)
     const cw: f32 = Mathf.cos(w0)
     const sw: f32 = Mathf.sin(w0)
     const alpha: f32 = sw / (2.0 * LP_Q)
@@ -79,7 +79,7 @@ class Resampler {
     const filtered: f32 = this.lowPass(this.dcBlock(value))
     this.phase += 1.0
     while (this.phase >= STEP) {
-      const frac: f32 = 1.0 - (this.phase - STEP)
+      const frac: f32 = <f32>(1.0 - (this.phase - STEP))
       const sample: f32 = this.last + (filtered - this.last) * frac
       this.output.put(sample)
       this.phase -= STEP
